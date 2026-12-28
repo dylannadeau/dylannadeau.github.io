@@ -41,69 +41,65 @@
   /* ---------- The course ---------- */
 
   const LAST = 4;
-  const track = $('#track'), shore = $('#shore'), sun = $('#sun'), position = $('#position');
+  const track = $('#track'), route = $('#route'), marker = $('#marker'), position = $('#position');
   const follow = $('#follow'), bird = $('#bird'), sighting = $('#sighting');
   const shots = $$('.shot'), stories = $$('.story'), stopButtons = $$('[data-stop]');
   const names = stopButtons.map((b) => b.textContent);
 
   let t = 0;            // 0 at the start, 1 at the finish
   let stop = -1;        // nearest of the five stops
-  let shape = null;     // the shoreline, in pixels
-  let prints = [];
+  let size = null;      // the route's box, in pixels
   let motion = 0;       // running animation frame
   let following = false;
 
-  // The shoreline eases from one height to the next, with a stop at each crest and dip.
-  const HEIGHTS = [0.76, 0.4, 0.73, 0.34, 0.62];
+  // The route's elevation, evenly spaced from one edge of the page to the other.
+  const HILLS = [0.2, 0.27, 0.24, 0.33, 0.47, 0.55, 0.5, 0.43, 0.46, 0.38, 0.33, 0.41, 0.56, 0.66, 0.74, 0.7, 0.6, 0.64, 0.79, 0.88, 0.84];
 
-  function pointAt(p) {
-    const along = clamp(p, 0, 1) * LAST;
-    const i = Math.min(LAST - 1, Math.floor(along));
-    const u = along - i;
-    const rise = HEIGHTS[i + 1] - HEIGHTS[i];
-    return {
-      x: shape.left + (shape.right - shape.left) * p,
-      y: shape.height * (0.55 + shape.swell * (HEIGHTS[i] - 0.55 + rise * u * u * (3 - 2 * u))),
-    };
+  function elevation(across) {
+    const along = clamp(across, 0, 1) * (HILLS.length - 1);
+    const i = Math.min(HILLS.length - 2, Math.floor(along)), u = along - i;
+    const [a, b, c, d] = [-1, 0, 1, 2].map((k) => HILLS[clamp(i + k, 0, HILLS.length - 1)]);
+    return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)));
   }
 
-  function drawShore() {
+  // Each stop sits over the middle of its label, so the first is a tenth of the way across.
+  const pointAt = (p) => {
+    const across = 0.1 + 0.8 * p;
+    return { x: size.width * across, y: size.height * (0.94 - 0.76 * elevation(across)) };
+  };
+
+  function drawRoute() {
     const width = track.clientWidth, height = track.clientHeight;
     if (!width) return;
-    // Each stop sits over the middle of its label.
-    shape = { left: width * 0.1, right: width * 0.9, height, swell: width < 600 ? 0.7 : 1 };
+    size = { width, height };
 
-    const third = (shape.right - shape.left) / LAST / 3;
-    const stops = HEIGHTS.map((_, i) => pointAt(i / LAST));
-    const d = stops.map(({ x, y }, i) => {
-      if (!i) return `M${x} ${y}`;
-      return `C${x - third * 2} ${stops[i - 1].y} ${x - third} ${y} ${x} ${y}`;
+    const steps = Math.ceil(width / 5);
+    const line = Array.from({ length: steps + 1 }, (_, i) => {
+      const { x, y } = pointAt((i / steps - 0.1) / 0.8);
+      return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join('');
+    const ground = `${line}V${height}H0Z`;
+    const posts = names.map((_, i) => {
+      const { x, y } = pointAt(i / LAST);
+      return `<path class="post" d="M${x} ${y}V${height}"/><circle class="stop" cx="${x}" cy="${y}" r="3.5"/>`;
     }).join('');
 
-    const small = width < 600;
-    const pairs = Math.round((shape.right - shape.left) / (small ? 15 : 19));
-    const reach = small ? 5 : 7;
-    let feet = '';
-    prints = [];
-    for (let i = 1; i < pairs; i++) {
-      const p = i / pairs, a = pointAt(p - 0.004), b = pointAt(p + 0.004), c = pointAt(p);
-      const angle = Math.atan2(b.y - a.y, b.x - a.x), side = i % 2 ? 1 : -1;
-      const x = c.x - Math.sin(angle) * reach * side, y = c.y + Math.cos(angle) * reach * side;
-      feet += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(angle * 57.3 + side * 7).toFixed(1)}) scale(${small ? 0.8 : 1})"><ellipse cx="2.6" rx="4.2" ry="2.7"/><ellipse cx="-4.6" rx="2.1" ry="1.9"/></g>`;
-      prints.push(p);
-    }
-
-    shore.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    shore.innerHTML = `<path class="foam" d="${d}" transform="translate(0 ${small ? 18 : 25})"/><path class="sand" d="${d}"/><g class="prints">${feet}</g>`;
-    prints = [...shore.querySelectorAll('.prints g')].map((node, i) => ({ node, p: prints[i] }));
+    route.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    route.innerHTML = `<defs>
+        <linearGradient id="ahead" x2="0" y2="1"><stop stop-color="#a8c8c0" stop-opacity=".62"/><stop offset="1" stop-color="#a8c8c0" stop-opacity=".08"/></linearGradient>
+        <linearGradient id="covered" x2="0" y2="1"><stop stop-color="#14647a" stop-opacity=".5"/><stop offset="1" stop-color="#14647a" stop-opacity=".07"/></linearGradient>
+        <clipPath id="so-far"><rect height="${height}"/></clipPath>
+      </defs>
+      <path fill="url(#ahead)" d="${ground}"/><path class="line" d="${line}"/>
+      <g clip-path="url(#so-far)"><path fill="url(#covered)" d="${ground}"/><path class="line covered" d="${line}"/></g>${posts}`;
     place();
   }
 
   function place() {
-    if (!shape) return;
+    if (!size) return;
     const { x, y } = pointAt(t);
-    sun.style.transform = `translate(${x}px, ${y}px)`;
-    prints.forEach(({ node, p }) => node.classList.toggle('walked', p <= t));
+    marker.style.transform = `translate(${x}px, ${y}px)`;
+    route.querySelector('#so-far rect')?.setAttribute('width', x);
   }
 
   function moveTo(next) {
@@ -190,7 +186,7 @@
 
   const seek = (e) => {
     const box = track.getBoundingClientRect();
-    moveTo((e.clientX - box.left - shape.left) / (shape.right - shape.left));
+    moveTo(((e.clientX - box.left) / box.width - 0.1) / 0.8);
   };
   let before = 0;
   track.addEventListener('pointerdown', (e) => {
@@ -206,7 +202,7 @@
   });
   ['pointerup', 'lostpointercapture'].forEach((type) =>
     track.addEventListener(type, () => track.classList.remove('dragging')));
-  // The touch turned out to be a page scroll, so put the sun back.
+  // The touch turned out to be a page scroll, so put the marker back.
   track.addEventListener('pointercancel', () => {
     track.classList.remove('dragging');
     moveTo(before);
@@ -222,14 +218,16 @@
       stopButtons[3].focus({ preventScroll: true });
     });
     sighting.replaceChildren(el('div', { className: 'sighting' },
-      el('p', { className: 'label', textContent: 'You spotted it' }),
-      el('p', { className: 'sighting-title', textContent: rarest ? 'Rarest bird I’ve seen lately:' : 'Good eye.' }),
-      ...(rarest ? [el('p', { className: 'sighting-bird', textContent: rarest })] : []),
-      letGo));
+      ...(rarest ? [el('img', { src: rarest.photo, alt: rarest.alt, width: 640, height: 427 })] : []),
+      el('div', {},
+        el('p', { className: 'label', textContent: 'You spotted it' }),
+        el('p', { className: 'sighting-title', textContent: rarest ? rarest.name : 'Good eye.' }),
+        ...(rarest ? [el('p', { className: 'sighting-note', textContent: 'The rarest bird I’ve seen lately.' })] : []),
+        letGo)));
   });
 
-  new ResizeObserver(drawShore).observe(track);
-  drawShore();
+  new ResizeObserver(drawRoute).observe(track);
+  drawRoute();
   moveTo(0);
 
   /* ---------- Personal bests: one second is ten minutes ---------- */

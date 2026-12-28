@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Nadeau</title>
-<meta name="description" content="Dylan Nadeau is a data scientist and AI product lead in Boston. Follow the course to see how he got here.">
+<meta name="description" content="Data scientist and AI strategist in Boston. Follow the course to see how I got here.">
 <link rel="canonical" href="https://dylannadeau.xyz/">
 <meta name="theme-color" content="#17333a">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dylannadeau.xyz/">
 <meta property="og:title" content="Dylan Nadeau">
-<meta property="og:description" content="Data scientist and AI product lead in Boston. I like the long way.">
+<meta property="og:description" content="Data scientist and AI strategist in Boston. Forward from here.">
 <meta property="og:image" content="https://dylannadeau.xyz/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I like the long way. A golden-hour coastline with wildflowers in front.">
+<meta property="og:image:alt" content="Forward from here. A golden-hour coastline with wildflowers in front.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
@@ -38,8 +38,8 @@
     <span>Boston, MA</span>
   </div>
   <div class="hero-copy">
-    <h1>I like the <em>long way.</em></h1>
-    <p>Data scientist and AI product lead in Boston. Follow the course to see how I got here.</p>
+    <h1>Forward <em>from here.</em></h1>
+    <p>Data scientist and AI strategist in Boston. Follow the course to see how I got here.</p>
     <a class="button button-light" href="#course">Start the course</a>
   </div>
   <div class="hero-haze" aria-hidden="true"></div>
@@ -52,7 +52,7 @@
   <div class="course-head">
     <div>
       <h2 id="course-title">The course</h2>
-      <p>Drag the sun along the shore. The view changes as you go.</p>
+      <p>Drag along the route. The view changes as you go.</p>
     </div>
     <button class="button button-deep" id="follow" type="button">Follow the course</button>
   </div>
@@ -60,11 +60,11 @@
   <div class="course-body">
     <div class="view" data-drift>
       <div class="scene">
-        <img class="shot is-on" src="images/coast.webp" srcset="images/coast-960.webp 960w, images/coast.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="Cliffs in golden evening light">
-        <img class="shot" src="images/dawn.webp" srcset="images/dawn-960.webp 960w, images/dawn.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="Pink dawn over red sea cliffs">
-        <img class="shot" src="images/noon.webp" srcset="images/noon-960.webp 960w, images/noon.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A bright blue midday coast">
-        <img class="shot" src="images/cove.webp" srcset="images/cove-960.webp 960w, images/cove.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A green headland above a blue cove">
-        <img class="shot" src="images/dusk.webp" srcset="images/dusk-960.webp 960w, images/dusk.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="The sun setting beside the cliffs">
+        <img class="shot is-on" src="images/lighthouse.webp" srcset="images/lighthouse-960.webp 960w, images/lighthouse.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A red and white lighthouse on a cliff at sunrise">
+        <img class="shot" src="images/bay.webp" srcset="images/bay-960.webp 960w, images/bay.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A wide blue bay with mountains behind it">
+        <img class="shot" src="images/harbor.webp" srcset="images/harbor-960.webp 960w, images/harbor.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="Sailboats on a still harbor at sunset">
+        <img class="shot" src="images/arch.webp" srcset="images/arch-960.webp 960w, images/arch.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A rock arch above the surf, with green shrubs in front">
+        <img class="shot" src="images/path.webp" srcset="images/path-960.webp 960w, images/path.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A long straight path running toward the setting sun">
         <button class="bird" id="bird" type="button" aria-label="A small bird" hidden><img src="images/bird.webp" width="320" height="280" alt=""></button>
       </div>
       <div class="sighting-slot" role="status" id="sighting"></div>
@@ -73,8 +73,8 @@
     <div class="path">
       <div class="track" id="track">
         <input id="position" type="range" min="0" max="20" step="1" value="0" aria-label="Position along the course">
-        <svg id="shore" aria-hidden="true"></svg>
-        <span class="sun" id="sun" aria-hidden="true"></span>
+        <svg id="route" aria-hidden="true"></svg>
+        <span class="marker" id="marker" aria-hidden="true"></span>
       </div>
       <div class="stops" role="group" aria-label="Stops on the course">
         <button type="button" data-stop="0"><span>Boston College</span></button>
@@ -97,8 +97,7 @@
         <p class="label">Since 2020</p>
         <h3>FTI Consulting</h3>
         <dl class="skills">
-          <div><dt>Applied AI</dt><dd><span>LLMs</span> <span>RAG</span> <span>Prompt engineering</span></dd></div>
-          <div><dt>Modeling</dt><dd><span>Forecasting models</span> <span>XGBoost</span> <span>MLflow</span></dd></div>
+          <div><dt>AI/ML</dt><dd><span>LLMs</span> <span>RAG</span> <span>Forecasting</span> <span>XGBoost</span> <span>MLflow</span></dd></div>
           <div><dt>Data</dt><dd><span>Python</span> <span>SQL</span> <span>AWS</span> <span>Tableau</span> <span>Power BI</span></dd></div>
           <div><dt>Forensics</dt><dd><span>Asset tracing</span> <span>Smart contract review</span></dd></div>
           <div><dt>Product</dt><dd><span>Roadmapping</span> <span>Go-to-market</span></dd></div>
@@ -110,11 +109,10 @@
         <h3>What I build</h3>
         <ul class="work">
           <li>Product lead for an internal AI solution</li>
-          <li>Applied AI, from prototype to people using it</li>
           <li>Forecasting models</li>
           <li>Leading AI strategy</li>
           <li>Helped co-found the Boston AI Lab</li>
-          <li>300+ workshops</li>
+          <li>400+ workshops, training sessions, and deployments</li>
         </ul>
       </article>
 
@@ -133,10 +131,9 @@
         <h3>Races I’ve run</h3>
         <dl class="races">
           <div><dt>Chicago Marathon</dt><dd>2026</dd></div>
-          <div><dt>Boston Marathon</dt><dd>twice</dd></div>
+          <div><dt>Boston Marathon</dt><dd>2022, 2024</dd></div>
           <div><dt>B.A.A. Half</dt><dd>2026</dd></div>
-          <div><dt>Cambridge Half</dt><dd>2023</dd></div>
-          <div><dt>Leominster Turkey Trot</dt><dd>2026</dd></div>
+          <div><dt>Cambridge Half</dt><dd>2022, 2023, 2024, 2026</dd></div>
         </dl>
         <p class="small">$10K+ raised along the way.</p>
       </article>
@@ -159,7 +156,7 @@
       <button class="lane" type="button" data-seconds="6080"><span class="lane-name">Half</span><span class="lane-line"><i></i></span><span class="lane-time">1:41:20</span></button>
       <button class="lane" type="button" data-seconds="15627"><span class="lane-name">Marathon</span><span class="lane-line"><i></i></span><span class="lane-time">4:20:27</span></button>
     </div>
-    <p class="small">Fastest mile: 6:50. Best efforts from Strava. <span class="for-mouse">Hover over a lane to run it.</span><span class="for-touch">Tap a lane to run it.</span></p>
+    <p class="small">Fastest mile: 6:50. <span class="for-mouse">Hover over a lane to run it.</span><span class="for-touch">Tap a lane to run it.</span></p>
   </div>
 </section>
 
@@ -179,15 +176,18 @@
 </div>
 </main>
 
-<footer class="ending" data-drift>
+<footer>
+<div class="ending" data-drift>
   <picture>
     <source media="(max-width: 700px)" srcset="images/dusk-tall.webp">
     <img class="scenery" src="images/dusk.webp" width="1600" height="1000" loading="lazy" alt="Sunset over the sea cliffs">
   </picture>
   <div class="arch">
-    <h2>Come find me <br>on the shore.</h2>
+    <h2>Move forward <br>together.</h2>
     <a class="button button-deep" href="https://www.linkedin.com/in/dylan-nadeau/">Say hello on LinkedIn</a>
   </div>
+</div>
+<p class="credits">Photos, cropped: lighthouse by Frenchie Smalls, bay by Michele Agostini and harbor by Vlad Drobinin, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Rock arch by Dagat, sunset path by Kacperu, and Red Crossbills by <a href="https://www.inaturalist.org/photos/2555803">Nigel Voaden</a> and <a href="https://www.inaturalist.org/photos/61689847">Dean Hester</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </footer>
 
 <script src="js/content.js"></script>

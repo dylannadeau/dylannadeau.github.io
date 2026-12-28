@@ -1,15 +1,15 @@
 // Lists that change often. Anything left empty stays off the page.
 window.SITE = {
-  // Up to three places each, best first: { name: '', note: '' }
+  // Up to three places each, best first: { name: '', note: '' } (note is optional)
   places: {
-    Eat: [],
-    Coffee: [],
-    Drink: [],
+    Eat: [{ name: 'Sarma' }, { name: 'Toro' }, { name: 'Tonino' }],
+    Coffee: [{ name: 'Greystone' }, { name: 'Cannonball' }, { name: 'Sofra' }],
+    Drink: [{ name: 'OFFSUIT' }, { name: 'Hecate' }, { name: 'Mr. Dooley’s' }],
   },
 
   // One entry per spine: { title: '', author: '', note: '' }
   books: [],
 
   // The rarest bird seen lately.
-  bird: '',
+  bird: { name: 'Red Crossbill', photo: 'images/crossbill.webp', alt: 'A male Red Crossbill on a spruce branch' },
 };
