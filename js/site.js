@@ -42,7 +42,7 @@
 
   const LAST = 4;
   const track = $('#track'), route = $('#route'), marker = $('#marker'), position = $('#position');
-  const follow = $('#follow'), bird = $('#bird'), sighting = $('#sighting');
+  const follow = $('#follow'), bird = $('#bird'), flight = $('#flight'), sighting = $('#sighting');
   const shots = $$('.shot'), stories = $$('.story'), stopButtons = $$('[data-stop]');
   const names = stopButtons.map((b) => b.textContent);
 
@@ -127,6 +127,7 @@
     position.setAttribute('aria-valuetext', names[stop]);
     bird.hidden = stop !== 3;
     bird.classList.remove('away');
+    flight.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
     sighting.replaceChildren();
   }
 
@@ -178,6 +179,7 @@
     if (t >= 0.999) moveTo(0);
     following = true;
     follow.textContent = 'Pause';
+    $('.path').scrollIntoView({ block: 'nearest' });
     walkOn();
   });
 
@@ -208,6 +210,33 @@
     moveTo(before);
   });
 
+  // Crossbills bound: a burst of wingbeats, a short glide with wings shut, and again.
+  // The bird climbs out over the water, getting smaller as it goes.
+  function flyAway() {
+    if (calm.matches) return;
+    const LENGTH = 3000, SAMPLES = 180, BOUNDS = 4;
+    const scene = flight.parentElement;
+    const across = scene.clientWidth * 0.42, up = scene.clientHeight * 0.78;
+    const at = (u) => {
+      const far = u ** 1.35;
+      const bound = Math.sin(u * BOUNDS * 2 * Math.PI) * scene.clientHeight * 0.016 * (1 - u * 0.6) * Math.min(1, u * 6);
+      return { x: across * far, y: -up * (0.55 * far + 0.45 * Math.sin(far * Math.PI / 2)) + bound };
+    };
+    const path = [], beats = [];
+    for (let i = 0; i <= SAMPLES; i++) {
+      const u = i / SAMPLES, here = at(u), next = at(Math.min(1, u + 0.01)), last = at(Math.max(0, u - 0.01));
+      const slope = Math.atan2(next.y - last.y, next.x - last.x) * 0.55;
+      path.push({
+        transform: `translate(${here.x}px, ${here.y}px) rotate(${slope}rad) scale(${1 - 0.62 * u})`,
+        opacity: u > 0.86 ? (1 - u) / 0.14 : 1,
+      });
+      const flapping = u < 0.2 || (u * BOUNDS) % 1 < 0.68;
+      beats.push({ transform: `scaleY(${flapping ? 0.1 + 0.95 * Math.cos(u * LENGTH / 1000 * 11 * 2 * Math.PI) : 0.12})` });
+    }
+    flight.animate(path, { duration: LENGTH });
+    flight.querySelectorAll('.wing').forEach((wing) => wing.animate(beats, { duration: LENGTH }));
+  }
+
   bird.addEventListener('click', () => {
     if (sighting.childElementCount) return sighting.replaceChildren();
     const rarest = window.SITE.bird;
@@ -215,6 +244,7 @@
     letGo.addEventListener('click', () => {
       sighting.replaceChildren();
       bird.classList.add('away');
+      flyAway();
       stopButtons[3].focus({ preventScroll: true });
     });
     sighting.replaceChildren(el('div', { className: 'sighting' },
@@ -306,7 +336,7 @@
     lane.node.addEventListener('click', () => { if (!racing) run([lane]); });
   });
 
-  /* ---------- The good stops ---------- */
+  /* ---------- Top stops ---------- */
 
   const kinds = Object.entries(window.SITE.places).filter(([, places]) => places.length);
   if (kinds.length) {
@@ -319,6 +349,7 @@
         tab.tabIndex = i === chosen ? 0 : -1;
         tab.setAttribute('aria-controls', 'places');
       });
+      $('#extras').dataset.kind = kinds[chosen][0].toLowerCase();
       panel.setAttribute('aria-labelledby', `tab-${chosen}`);
       panel.firstElementChild.replaceChildren(...kinds[chosen][1].slice(0, 3).map(({ name, note }) =>
         el('li', {}, el('div', {}, el('strong', { textContent: name }), ...(note ? [el('span', { textContent: note })] : [])))));
@@ -343,24 +374,22 @@
 
   /* ---------- The shelf ---------- */
 
-  const { books } = window.SITE;
+  const books = window.SITE.books.slice(0, 5);
   if (books.length) {
-    const line = $('.book-line'), hint = 'Pull a book off the shelf.';
-    const spines = books.map(({ title, author }) =>
-      el('button', { type: 'button', className: 'spine', ariaPressed: 'false', ariaLabel: author ? `${title}, ${author}` : title },
-        el('span', { textContent: title })));
+    const spines = books.map(({ title, author, cover, pale }) =>
+      el('button', { type: 'button', className: pale ? 'book pale' : 'book' },
+        el('img', { src: cover, alt: '', width: 600, height: 900, loading: 'lazy' }),
+        el('span', { className: 'spine', textContent: title, ariaHidden: 'true' }),
+        el('span', { className: 'cover' }, el('strong', { textContent: title }), ...(author ? [author] : []))));
 
-    spines.forEach((spine, i) => spine.addEventListener('click', () => {
-      const pulled = spine.ariaPressed !== 'true';
-      spines.forEach((other) => { other.ariaPressed = 'false'; });
-      spine.ariaPressed = String(pulled);
-      const { title, author, note } = books[i];
-      if (pulled) line.replaceChildren(el('em', { textContent: title }), [author && `, ${author}`, note && `. ${note}`].filter(Boolean).join(''));
-      else line.textContent = hint;
-    }));
+    const pull = (chosen) => spines.forEach((spine, i) => { spine.ariaPressed = String(i === chosen); });
+    spines.forEach((spine, i) => {
+      spine.addEventListener('click', () => pull(i));
+      spine.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pull(i); });
+    });
 
-    $('.spines').append(...spines);
-    line.textContent = hint;
+    $('.books').append(...spines);
+    pull(0);
     $('#shelf').hidden = false;
   }
 

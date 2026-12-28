@@ -38,7 +38,7 @@
     <span>Boston, MA</span>
   </div>
   <div class="hero-copy">
-    <h1>Forward <em>from here.</em></h1>
+    <h1>Forward <span>from here.</span></h1>
     <p>Data scientist and AI strategist in Boston. Follow the course to see how I got here.</p>
     <a class="button button-light" href="#course">Start the course</a>
   </div>
@@ -48,24 +48,26 @@
   </div>
 </section>
 
-<section class="course" id="course" aria-labelledby="course-title">
-  <div class="course-head">
-    <div>
-      <h2 id="course-title">The course</h2>
-      <p>Drag along the route. The view changes as you go.</p>
-    </div>
-    <button class="button button-deep" id="follow" type="button">Follow the course</button>
-  </div>
+<section class="course" id="course" aria-label="The course">
+  <button class="button button-deep" id="follow" type="button">Follow the course</button>
+  <p class="course-note">Drag along the route. The view changes as you go.</p>
 
   <div class="course-body">
     <div class="view" data-drift>
       <div class="scene">
-        <img class="shot is-on" src="images/lighthouse.webp" srcset="images/lighthouse-960.webp 960w, images/lighthouse.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A red and white lighthouse on a cliff at sunrise">
-        <img class="shot" src="images/bay.webp" srcset="images/bay-960.webp 960w, images/bay.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A wide blue bay with mountains behind it">
-        <img class="shot" src="images/harbor.webp" srcset="images/harbor-960.webp 960w, images/harbor.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="Sailboats on a still harbor at sunset">
-        <img class="shot" src="images/arch.webp" srcset="images/arch-960.webp 960w, images/arch.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A rock arch above the surf, with green shrubs in front">
-        <img class="shot" src="images/path.webp" srcset="images/path-960.webp 960w, images/path.webp 1600w" sizes="(max-width: 760px) 120vw, 1104px" width="1600" height="1000" loading="lazy" alt="A long straight path running toward the setting sun">
+        <img class="shot is-on" src="images/lighthouse.webp" srcset="images/lighthouse-960.webp 960w, images/lighthouse.webp 1600w, images/lighthouse-2560.webp 2560w" sizes="max(102vw, 600px)" width="1600" height="900" loading="lazy" alt="A red and white lighthouse on a cliff at sunrise">
+        <img class="shot" src="images/bay.webp" srcset="images/bay-960.webp 960w, images/bay.webp 1600w, images/bay-2560.webp 2560w" sizes="max(102vw, 600px)" width="1600" height="900" loading="lazy" alt="A wide blue bay with mountains behind it">
+        <img class="shot" src="images/harbor.webp" srcset="images/harbor-960.webp 960w, images/harbor.webp 1600w, images/harbor-2560.webp 2560w" sizes="max(102vw, 600px)" width="1600" height="900" loading="lazy" alt="Sailboats on a still harbor at sunset">
+        <img class="shot" src="images/arch.webp" srcset="images/arch-960.webp 960w, images/arch.webp 1600w, images/arch-2560.webp 2560w" sizes="max(102vw, 600px)" width="1600" height="900" loading="lazy" alt="A rock arch above the surf, with green shrubs in front">
+        <img class="shot" src="images/path.webp" srcset="images/path-960.webp 960w, images/path.webp 1600w, images/path-2560.webp 2560w" sizes="max(102vw, 600px)" width="1600" height="900" loading="lazy" alt="A long straight path running toward the setting sun">
         <button class="bird" id="bird" type="button" aria-label="A small bird" hidden><img src="images/bird.webp" width="320" height="280" alt=""></button>
+        <svg class="flight" id="flight" viewBox="0 0 48 36" aria-hidden="true">
+          <path class="wing" d="M28 17 C25 9 19 0 7 -7 C7 3 11 13 19 19 Z" fill="#4a2f28"/>
+          <path d="M4 22 L1 18.5 L11 18 C17 15.4 25 14 32 14.4 C34 12 38.6 11.6 41 14 L46 17 L41.4 17.6 C39 22 30 24.6 21 23.4 C15 22.6 9 21.6 4 22 Z" fill="#a3412d"/>
+          <path d="M13 21.6 C20 21 30 20.6 39 18.6 C35 23 27 24.2 21 23.4 Z" fill="#c4694a"/>
+          <path d="M4 22 L1 18.5 L11 18 L21 18.6 L14 21.4 Z" fill="#4a2f28"/>
+          <path class="wing" d="M31 17 C29 8 23 -2 12 -10 C10 2 13 14 21 20 Z" fill="#6b3a30"/>
+        </svg>
       </div>
       <div class="sighting-slot" role="status" id="sighting"></div>
     </div>
@@ -88,14 +90,14 @@
     <div class="stories">
       <article class="story is-on">
         <p class="label">The start</p>
-        <h3>Boston College</h3>
+        <h2>Boston College</h2>
         <p>Computer science. Where building things started.</p>
         <p class="aside"><span>If I want to understand it,</span> <span>I build a version of it.</span></p>
       </article>
 
       <article class="story">
         <p class="label">Since 2020</p>
-        <h3>FTI Consulting</h3>
+        <h2>FTI Consulting</h2>
         <dl class="skills">
           <div><dt>AI/ML</dt><dd><span>LLMs</span> <span>RAG</span> <span>Forecasting</span> <span>XGBoost</span> <span>MLflow</span></dd></div>
           <div><dt>Data</dt><dd><span>Python</span> <span>SQL</span> <span>AWS</span> <span>Tableau</span> <span>Power BI</span></dd></div>
@@ -106,7 +108,7 @@
 
       <article class="story">
         <p class="label">Done and doing</p>
-        <h3>What I build</h3>
+        <h2>What I build</h2>
         <ul class="work">
           <li>Product lead for an internal AI solution</li>
           <li>Forecasting models</li>
@@ -118,7 +120,7 @@
 
       <article class="story">
         <p class="label">On my own time</p>
-        <h3>Side projects</h3>
+        <h2>Side projects</h2>
         <ul class="projects">
           <li><a href="https://dylannadeau.xyz/bluewake/ocean-map/"><strong>Bluewake <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></strong> Maps the water around Boston.</a></li>
           <li><strong>Themis</strong> Connects litigation matters to the right consultants.</li>
@@ -128,7 +130,7 @@
 
       <article class="story">
         <p class="label">Finish lines</p>
-        <h3>Races I’ve run</h3>
+        <h2>Races I’ve run</h2>
         <dl class="races">
           <div><dt>Chicago Marathon</dt><dd>2026</dd></div>
           <div><dt>Boston Marathon</dt><dd>2022, 2024</dd></div>
@@ -161,17 +163,17 @@
 </section>
 
 <div class="extras" id="extras" hidden>
+  <img class="surf" src="images/surf.webp" srcset="images/surf-1100.webp 1100w, images/surf.webp 2200w" sizes="max(100vw, 900px)" width="2200" height="965" loading="lazy" alt="Waves washing onto pale sand, seen from above">
   <section class="good-stops rise" id="good-stops" aria-labelledby="good-stops-title" hidden>
-    <p class="label">The good stops</p>
-    <h2 id="good-stops-title">Where I’d take you</h2>
+    <p class="label">Top Stops</p>
+    <h2 id="good-stops-title">Wander here</h2>
     <div class="tabs" role="tablist" aria-labelledby="good-stops-title"></div>
-    <div id="places" role="tabpanel" tabindex="0"><ol></ol></div>
+    <div id="places" role="tabpanel" tabindex="0"><ul></ul></div>
   </section>
   <section class="shelf rise" id="shelf" aria-labelledby="shelf-title" hidden>
-    <p class="label">On the shelf</p>
-    <h2 id="shelf-title">Read this year, and always</h2>
-    <div class="spines"></div>
-    <p class="book-line" aria-live="polite"></p>
+    <p class="label">On my shelf</p>
+    <h2 id="shelf-title">Top five books</h2>
+    <div class="books"></div>
   </section>
 </div>
 </main>
@@ -183,11 +185,11 @@
     <img class="scenery" src="images/dusk.webp" width="1600" height="1000" loading="lazy" alt="Sunset over the sea cliffs">
   </picture>
   <div class="arch">
-    <h2>Move forward <br>together.</h2>
+    <h2>Move together.</h2>
     <a class="button button-deep" href="https://www.linkedin.com/in/dylan-nadeau/">Say hello on LinkedIn</a>
   </div>
 </div>
-<p class="credits">Photos, cropped: lighthouse by Frenchie Smalls, bay by Michele Agostini and harbor by Vlad Drobinin, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Rock arch by Dagat, sunset path by Kacperu, and Red Crossbills by <a href="https://www.inaturalist.org/photos/2555803">Nigel Voaden</a> and <a href="https://www.inaturalist.org/photos/61689847">Dean Hester</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="credits">Photos, cropped: Frenchie Smalls, Michele Agostini, Vlad Drobinin (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), Nattu Adnan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), Dagat, Kacperu, <a href="https://www.inaturalist.org/photos/2555803">Nigel Voaden</a>, <a href="https://www.inaturalist.org/photos/61689847">Dean Hester</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>
 </footer>
 
 <script src="js/content.js"></script>

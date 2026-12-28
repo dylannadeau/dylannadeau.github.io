@@ -7,8 +7,14 @@ window.SITE = {
     Drink: [{ name: 'OFFSUIT' }, { name: 'Hecate' }, { name: 'Mr. Dooley’s' }],
   },
 
-  // One entry per spine: { title: '', author: '', note: '' }
-  books: [],
+  // Up to five: { title: '', author: '', cover: '' } (author is optional)
+  books: [
+    { title: 'Amusing Ourselves to Death', author: 'Neil Postman', cover: 'images/pastel.webp', pale: true },
+    { title: 'Cloud Cuckoo Land', author: 'Anthony Doerr', cover: 'images/clouds.webp' },
+    { title: 'East of Eden', author: 'John Steinbeck', cover: 'images/grasses.webp' },
+    { title: 'Lightbringer', cover: 'images/sundown.webp' },
+    { title: 'The Will of the Many', author: 'James Islington', cover: 'images/swell.webp' },
+  ],
 
   // The rarest bird seen lately.
   bird: { name: 'Red Crossbill', photo: 'images/crossbill.webp', alt: 'A male Red Crossbill on a spruce branch' },
