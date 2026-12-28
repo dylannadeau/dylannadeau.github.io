@@ -50,7 +50,6 @@
   let stop = -1;        // nearest of the five stops
   let size = null;      // the route's box, in pixels
   let motion = 0;       // running animation frame
-  let following = false;
 
   // The route's elevation, evenly spaced from one edge of the page to the other.
   const HILLS = [0.2, 0.27, 0.24, 0.33, 0.47, 0.55, 0.5, 0.43, 0.46, 0.38, 0.33, 0.41, 0.56, 0.66, 0.74, 0.7, 0.6, 0.64, 0.79, 0.88, 0.84];
@@ -136,8 +135,6 @@
   function halt() {
     cancelAnimationFrame(motion);
     motion = 0;
-    following = false;
-    follow.textContent = 'Follow the course';
   }
 
   function glide(to, length, done) {
@@ -157,31 +154,33 @@
     glide(i / LAST, 500 + Math.abs(i / LAST - t) * 1100);
   }
 
-  // Walk to the next stop, pause there long enough to read, and carry on.
+  // Stay at a stop long enough to read it, walk to the next, and carry on to the finish.
   function walkOn() {
-    const next = Math.floor(t * LAST + 0.001) + 1;
-    if (next > LAST) return halt();
-    glide(next / LAST, 1900, () => {
-      if (next === LAST) return halt();
-      const until = performance.now() + 2600;
-      const wait = (time) => {
-        if (time < until) motion = requestAnimationFrame(wait);
-        else walkOn();
-      };
-      motion = requestAnimationFrame(wait);
-    });
+    if (stop === LAST) return;
+    const until = performance.now() + 2800;
+    const wait = (time) => {
+      if (time < until) motion = requestAnimationFrame(wait);
+      else glide((stop + 1) / LAST, 1900, walkOn);
+    };
+    motion = requestAnimationFrame(wait);
   }
 
-  follow.addEventListener('click', () => {
-    if (following) return halt();
+  follow.addEventListener('click', (e) => {
+    e.preventDefault();
     halt();
-    if (calm.matches) return moveTo(t >= 1 ? 0 : (stop + 1) / LAST);
-    if (t >= 0.999) moveTo(0);
-    following = true;
-    follow.textContent = 'Pause';
-    $('.path').scrollIntoView({ block: 'nearest' });
-    walkOn();
+    moveTo(0);
+    // Line up on the route when picture and route fill the window, or on the picture when the story sits below.
+    const course = $('#course'), path = $('.path');
+    const fits = path.getBoundingClientRect().bottom - course.getBoundingClientRect().top <= innerHeight;
+    if (fits) course.scrollIntoView();
+    else path.scrollIntoView({ block: 'end' });
+    position.focus({ preventScroll: true });
+    if (!calm.matches) walkOn();
   });
+
+  // Touching the course, or pressing Escape, hands it over to the visitor.
+  $('.course-body').addEventListener('pointerdown', halt);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') halt(); });
 
   stopButtons.forEach((button, i) => button.addEventListener('click', () => goToStop(i)));
   position.addEventListener('input', () => { halt(); moveTo(position.value / 20); });

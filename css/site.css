@@ -78,15 +78,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- The course ---------- */
 
-.course { padding: 14px 0 76px; }
-/* The button stays in reach at the top while the picture and route scroll into place */
-#follow { position: sticky; z-index: 5; top: 14px; display: flex; width: 196px; margin: 0 auto; }
-.course-note { position: relative; z-index: 4; margin: 12px 24px -36px; text-align: center; }
+.course { padding: 0 0 76px; }
 
 .course-body { display: grid; grid-template: 'view' auto 'path' auto / minmax(0, 1fr); }
 .view { grid-area: view; position: relative; height: max(600px, min(56.25vw, 100svh)); overflow: hidden; container-type: size; }
 /* Fades into the page above and below, like the haze under the hero */
-.view::before, .view::after { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 170px; background: linear-gradient(var(--sand) 12%, rgb(243 238 228 / .62) 44%, rgb(243 238 228 / 0)); pointer-events: none; }
+.view::before, .view::after { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 130px; background: linear-gradient(var(--sand), rgb(243 238 228 / .55) 45%, rgb(243 238 228 / 0)); pointer-events: none; }
 .view::after { inset: auto 0 0; height: 190px; background: linear-gradient(rgb(243 238 228 / 0), rgb(243 238 228 / .55) 55%, var(--sand) 96%); }
 /* Keeps the picture's own proportions, so the bird always lands on its branch */
 .scene { position: absolute; left: 50%; top: 50%; width: calc(max(100cqw, 177.8cqh) + 24px); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); translate: calc(var(--mx, 0) * -20px) calc(var(--my, 0) * -10px); }
@@ -155,7 +152,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .flight { position: absolute; z-index: 4; left: 62.1%; top: 67.6%; width: 2.7%; overflow: visible; opacity: 0; pointer-events: none; }
 .wing { transform-box: view-box; transform-origin: 26px 18px; }
 @keyframes perch { 0%, 88%, 92%, 100% { transform: none; } 90%, 91% { transform: rotate(3deg); } }
-.sighting-slot { position: absolute; z-index: 5; top: 96px; right: max(24px, 50vw - 552px); }
+.sighting-slot { position: absolute; z-index: 5; top: 48px; right: max(24px, 50vw - 552px); }
 .sighting { width: 270px; overflow: hidden; border-radius: 18px; background: var(--paper); box-shadow: 0 20px 48px rgb(10 30 35 / .34); animation: arrive .5s var(--settle); }
 .sighting-title { margin-top: 4px; font: 28px/1.12 var(--serif); }
 .sighting img { width: 100%; height: 160px; object-fit: cover; }
@@ -242,7 +239,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .story { box-shadow: 0 14px 40px rgb(10 30 35 / .1); background: var(--paper); }
   .path { margin-top: -78px; }
   .track { height: 112px; }
-  #follow { position: relative; top: 0; }
   .stops button { min-height: 44px; }
 }
 
@@ -256,22 +252,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero-copy p { font-size: 18px; text-wrap: balance; }
   .grass { left: 50%; bottom: -28px; width: 900px; margin-left: -450px; }
 
-  .course { padding: 10px 0 64px; }
+  .course { padding: 0 0 64px; }
   .view { height: max(350px, 62vw); }
-  .view::before { height: 96px; }
+  .view::before { height: 80px; }
   .view::after { height: 120px; }
-  .course-note { margin: 12px 16px -20px; font-size: 15px; }
-  /* Slides each picture so its subject stays in the narrower frame */
-  .shot { translate: var(--slide, 0); }
-  .shot:nth-child(1) { --slide: -18.5%; }
-  .shot:nth-child(3) { --slide: -8%; }
-  .shot:nth-child(5) { --slide: -14%; }
+  /* Slides each picture so its subject stays in the narrower frame, using only the
+     width that spills over the edge, so a gap can never open up beside it */
+  .shot { translate: calc(var(--slide, 0) * ((max(100cqw, 177.8cqh) + 24px - 100cqw) / 2 - 11px)); }
+  .shot:nth-child(1) { --slide: -1; }
+  .shot:nth-child(3) { --slide: -.45; }
+  .shot:nth-child(5) { --slide: -.75; }
   .stories { margin-inline: 20px; }
   .stops button { min-height: 44px; margin-bottom: -16px; }
   .stops span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bird { width: 3.6%; }
   .flight { width: 3.8%; }
-  .sighting-slot { top: 58px; right: 14px; }
+  .sighting-slot { top: 28px; right: 14px; }
   .sighting { display: grid; grid-template-columns: 104px 1fr; width: 300px; }
   .sighting img { height: 100%; object-position: 20% 50%; }
   .sighting > div { padding: 12px 16px 4px; }

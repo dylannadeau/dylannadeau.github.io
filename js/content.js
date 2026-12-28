@@ -12,7 +12,7 @@ window.SITE = {
     { title: 'Amusing Ourselves to Death', author: 'Neil Postman', cover: 'images/pastel.webp', pale: true },
     { title: 'Cloud Cuckoo Land', author: 'Anthony Doerr', cover: 'images/clouds.webp' },
     { title: 'East of Eden', author: 'John Steinbeck', cover: 'images/grasses.webp' },
-    { title: 'Lightbringer', cover: 'images/sundown.webp' },
+    { title: 'Light Bringer', author: 'Pierce Brown', cover: 'images/sundown.webp' },
     { title: 'The Will of the Many', author: 'James Islington', cover: 'images/swell.webp' },
   ],
 
